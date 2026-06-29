@@ -1,0 +1,119 @@
+# LMDB data files (large, downloaded separately)
+data/lba/split-by-sequence-identity-30/data/
+
+# LP-PDBBind and Mpro data (unused)
+data/lp_pdbbind/
+data/mpro/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Temporary / intermediate files
+*.tmp
+*.temp
+*.log
+
+# Model weights / checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Archive directories
+archive/
+
+# Unrelated subdirectories
+guizang-ppt-skill-main/
+OC/
+复现/
+
+# Environment files (not needed for reproduction)
+environment.yml
+environment_full.txt
+
+# Results from superseded / unrelated experiments
+results/gnn_*/
+results/residual_experiment*
+results/density_validation*
+results/cutoff_sensitivity*
+results/target_cutoff_sensitivity*
+results/adversarial_experiment*
+results/leakage_probe*
+results/bootstrap_significance*
+results/bootstrap_cnn3d*
+results/residual_full_seeds*
+results/final_table*
+results/per_seed/
+results/positive_control_level*
+results/semisynthetic_control/
+results/variance_partition/
+results/power_analysis/
+results/power_analysis_v2/
+results/power_analysis_v3_rf/
+results/nested_interaction/
+results/positive_control_purity/
+results/power_analysis_definitive/
+results/estimator_ladder/
+results/n490_reanalysis/
+
+# Superseded / obsolete scripts
+scripts/nested_interaction.py
+scripts/positive_control_purity.py
+scripts/power_analysis_definitive.py
+scripts/estimator_ladder.py
+scripts/n490_reanalysis.py
+scripts/power_analysis.py
+scripts/power_analysis_v2.py
+scripts/power_analysis_v3_rf.py
+scripts/variance_partition.py
+scripts/positive_control_calibration.py
+scripts/semisynthetic_control.py
+
+# Unrelated scripts (different project / experiments)
+scripts/run_benchmark.py
+scripts/run_cnn3d_verify.py
+scripts/run_residual_experiment.py
+scripts/run_residual_full_seeds.py
+scripts/run_adversarial.py
+scripts/run_cutoff_sensitivity.py
+scripts/run_target_cutoff_sensitivity.py
+scripts/run_density_validation.py
+scripts/bootstrap_significance.py
+scripts/compute_cis.py
+scripts/leakage_probe.py
+scripts/leakage_probe_v2.py
+scripts/tune_gnn.py
+scripts/finish_gnn_seeds.py
+scripts/audit_protein_only.py
+scripts/smoke_test.py
+scripts/rdkit_verify.py
+scripts/figures.py
+
+# Unrelated source files
+src/deep_methods.py
+src/evaluate.py
+
+# Data docs (keep targets + indices only)
+data/docs/

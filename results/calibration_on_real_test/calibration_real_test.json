@@ -1,0 +1,81 @@
+{
+  "config": {
+    "n_train": 2500,
+    "n_test": 490,
+    "train_source": "LBA train, subsample seed=123",
+    "test_source": "LBA test via load_atom3d_split(lba_dir, 'test')",
+    "rf_trees": 500,
+    "rf_min_samples_leaf": 5,
+    "n_bootstrap": 2000,
+    "bootstrap_seed": 42,
+    "positive_control": "Abstract P.L, N=1500, DIM=20",
+    "negative_control": "Real self-features, additive labels, noise_ratio=0.3"
+  },
+  "positive_control": {
+    "setting": "positive_control_PL",
+    "data_source": "abstract random vectors (no structure)",
+    "n_train": 1050,
+    "n_test": 450,
+    "r_ligand_only": 0.04979659350606859,
+    "r_protein_only": -0.001955837250725281,
+    "gate_A1_pass": true,
+    "gate_A2_pass": true,
+    "r2_additive": 0.06174539787710265,
+    "r2_full": 0.2529531776009514,
+    "interaction": 0.19120777972384873,
+    "ci_low": 0.15694989346327984,
+    "ci_high": 0.22790053594759,
+    "se": 0.018232356306040254,
+    "significant": true
+  },
+  "negative_control": {
+    "setting": "negative_control_additive",
+    "data_source": "REAL LBA test set (490 complexes) + train (2500)",
+    "n_train": 2500,
+    "n_test": 490,
+    "nested": {
+      "r2_additive": 0.7969632515137959,
+      "r2_full": 0.814949800975307,
+      "interaction": 0.017986549461511125,
+      "ci_low": 0.004235422557305008,
+      "ci_high": 0.03347290183104393,
+      "se": 0.007299016889941373,
+      "gate_pass": false
+    },
+    "non_nested": {
+      "r2_additive": 0.7969632515137959,
+      "r2_full": 0.45497115089284523,
+      "interaction": -0.34199210062095065,
+      "ci_low": -0.4002676328032818,
+      "ci_high": -0.28158928656138615,
+      "se": 0.029936275469284113
+    },
+    "nesting_shift": 0.35997865008246177,
+    "trap_reproduced": true,
+    "previous_shift_holdout": 0.119
+  },
+  "real_lba": {
+    "setting": "real_lba",
+    "data_source": "REAL LBA test set (490 complexes) + train (2500)",
+    "n_train": 2500,
+    "n_test": 490,
+    "r2_additive": 0.3225940322372939,
+    "r2_full": 0.36639248536066393,
+    "interaction": 0.04379845312337005,
+    "ci_low": 0.013690235112777675,
+    "ci_high": 0.07392738249152374,
+    "se": 0.015266787225580804,
+    "significant": true
+  },
+  "gates": {
+    "G1_positive_sig": true,
+    "G2_negative_near_zero": false,
+    "G3_non_nesting_trap": true,
+    "all_pass": false
+  },
+  "non_nesting_shift": {
+    "previous_holdout": 0.119,
+    "current_real_test": 0.35997865008246177,
+    "reproduced": true
+  }
+}

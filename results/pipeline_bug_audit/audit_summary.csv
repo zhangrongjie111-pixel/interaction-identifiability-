@@ -1,0 +1,17 @@
+section,metric,value
+bug_scope,affected_calibration,True
+bug_scope,affected_power,True
+bug_scope,decoy_not_affected,True
+rf500_cv,cv_mean,0.007505
+rf500_cv,cv_std,0.005201
+rf500_cv,cv_se,0.002326
+rf500_cv,overfitting,True
+rf500_cv,cv_positive,True
+rf500_full,interaction,0.043798
+rf500_full,ci_low,0.013690
+rf500_full,ci_high,0.073927
+rf500_full,significant,True
+r2_add,holdout,0.459030
+r2_add,real_test,0.322594
+r2_add,gap,0.136436
+final,verdict,WEAKLY_DETECTABLE_WITH_CAVEATS

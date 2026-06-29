@@ -1,0 +1,25 @@
+{
+  "source": {
+    "ligand_self_contacts": "holo bound ligand coordinates (data.py:201-207)",
+    "protein_self_contacts": "holo bound pocket coordinates (data.py:193-199)",
+    "shared_frame": true,
+    "apo_structures_used": false,
+    "citation": "Atom3D LBA-30 LMDB entries contain co-crystal holo structures only"
+  },
+  "coupling_metrics": {
+    "computed_on": "Official LBA-30 test set (n=490), load_atom3d_split(lba_dir, 'test')",
+    "cca_top1_test": 0.7287,
+    "cca_top3_mean_test": 0.6451,
+    "cca_test": [0.7287, 0.6551, 0.5516, 0.5106, 0.4512, 0.4001, 0.3281, 0.2636, 0.2461, 0.2187],
+    "size_coupling": {
+      "r_n_lig_atoms_n_prot_atoms": 0.6293,
+      "r_total_lig_self_contacts_total_prot_self_contacts": 0.5488
+    },
+    "note": "CCA is higher on the real test set (0.73) than on the train holdout (0.60). The sequence-identity split removes easier cases (similar proteins) and retains complexes with stronger structural coupling between ligand and protein self-contacts."
+  },
+  "interpretation": {
+    "coupling_level": "strong",
+    "coupling_source": "Holo co-crystal structures (both ligand and protein self-contacts computed from the same bound conformation)",
+    "implication": "Cross-contact features carry noisy copies of self-contact information through shared holo coordinate frame (CCA 0.73). This is the source of the negative-control Interaction floor (+0.013)."
+  }
+}

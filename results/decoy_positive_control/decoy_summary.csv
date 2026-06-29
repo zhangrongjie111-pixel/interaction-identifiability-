@@ -1,0 +1,5 @@
+model,auc,ci_low,ci_high,accuracy,beats_chance
+ProteinOnly,0.078981,0.061153,0.098758,0.168056,False
+LigandOnly,0.148958,0.122125,0.177686,0.216667,False
+Additive,0.667106,0.627987,0.705747,0.627778,True
+Full,0.997662,0.994498,0.999706,0.977778,True

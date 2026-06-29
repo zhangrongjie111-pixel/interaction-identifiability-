@@ -1,0 +1,67 @@
+{
+  "config": {
+    "n_complexes": 1200,
+    "n_pairs_total": 2400,
+    "n_train": 1680,
+    "n_test": 720,
+    "derangement_seed": 99,
+    "split_seed": 123,
+    "rf_trees": 500,
+    "rf_min_samples_leaf": 5,
+    "n_bootstrap": 5000,
+    "bootstrap_seed": 42,
+    "design": "Ligand-permutation derangement, binary classification",
+    "real_pairs": "co-crystal complexes from LBA-30 train",
+    "decoy_pairs": "protein i + ligand pi(i) where pi is a derangement"
+  },
+  "results": {
+    "ProteinOnly": {
+      "description": "45d protein self-contacts",
+      "n_features": 45,
+      "accuracy": 0.16805555555555557,
+      "auc": 0.07898148148148147,
+      "auc_ci_low": 0.0611529050368587,
+      "auc_ci_high": 0.09875761849973132,
+      "auc_se": 0.00968249918292984,
+      "beats_chance": false
+    },
+    "LigandOnly": {
+      "description": "45d ligand self-contacts",
+      "n_features": 45,
+      "accuracy": 0.21666666666666667,
+      "auc": 0.14895833333333333,
+      "auc_ci_low": 0.12212506397216928,
+      "auc_ci_high": 0.17768619417559053,
+      "auc_se": 0.01420399655784777,
+      "beats_chance": false
+    },
+    "Additive": {
+      "description": "90d self-contacts [lig | prot]",
+      "n_features": 90,
+      "accuracy": 0.6277777777777778,
+      "auc": 0.6671064814814814,
+      "auc_ci_low": 0.6279866068809487,
+      "auc_ci_high": 0.7057473436546078,
+      "auc_se": 0.01980988682404818,
+      "beats_chance": true
+    },
+    "Full": {
+      "description": "171d [lig-self | prot-self | cross]",
+      "n_features": 171,
+      "accuracy": 0.9777777777777777,
+      "auc": 0.9976620370370372,
+      "auc_ci_low": 0.9944976804299173,
+      "auc_ci_high": 0.9997062161515098,
+      "auc_se": 0.001385746749251844,
+      "beats_chance": true
+    }
+  },
+  "gates": {
+    "G1_protein_only_auc_50": true,
+    "G2_ligand_only_auc_50": true,
+    "G3_additive_auc_50": false,
+    "G4_full_auc_gt_50": true,
+    "all_pass": false
+  },
+  "verdict": "GATE FAILURE: marginal distributions not fully preserved"
+}

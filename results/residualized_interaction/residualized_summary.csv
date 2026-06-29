@@ -1,0 +1,8 @@
+setting,variant,r2_add,r2_full,interaction,ci_low,ci_high
+real,original,0.322594,0.366392,0.043798,0.013690,0.073927
+real,residualized,0.322594,0.326110,0.003516,-0.023933,0.031548
+real_rf100,original,0.314671,0.347457,0.032786,-0.000237,0.064615
+real_rf100,residualized,0.314671,0.324377,0.009706,-0.019260,0.039685
+negative,original,0.790853,0.803355,0.012501,0.002991,0.023853
+negative,residualized,0.790853,0.767601,-0.023252,-0.037412,-0.012525
+verdict,CONSISTENT_WITH_LINEAR_SHADOW

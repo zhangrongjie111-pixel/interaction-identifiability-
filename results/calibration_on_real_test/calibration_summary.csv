@@ -1,0 +1,5 @@
+setting,construction,r2_add,r2_full,interaction,ci_low,ci_high,gate
+positive,nested_PxL,0.061745,0.252953,0.191208,0.156950,0.227901,PASS
+negative,nested,0.796963,0.814950,0.017987,0.004235,0.033473,FAIL
+negative,non_nested,0.796963,0.454971,-0.341992,-0.400268,-0.281589,TRAP
+real,nested,0.322594,0.366392,0.043798,0.013690,0.073927,SIG

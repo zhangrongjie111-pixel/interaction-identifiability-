@@ -1,0 +1,150 @@
+{
+  "part1_bug_scope": {
+    "affected_calibration": [
+      "nested_interaction.py",
+      "positive_control_purity.py",
+      "variance_partition.py"
+    ],
+    "affected_power": [
+      "power_analysis_definitive.py",
+      "estimator_ladder.py",
+      "power_analysis.py",
+      "power_analysis_v2.py",
+      "power_analysis_v3_rf.py"
+    ],
+    "affected_descriptive": [
+      "self_contact_coupling_audit.py"
+    ],
+    "not_affected": [
+      "decoy_positive_control.py",
+      "n490_reanalysis.py",
+      "run_benchmark.py",
+      "run_cnn3d_verify.py",
+      "run_residual_experiment.py",
+      "bootstrap_significance.py",
+      "leakage_probe.py",
+      "tune_gnn.py"
+    ],
+    "conclusions_requiring_reverification": [
+      "Non-nesting trap (Interaction shift -0.095 -> +0.024)",
+      "Gate checks (positive +0.020 sig, negative +0.024 ns)",
+      "Real LBA Interaction estimate",
+      "MDES estimate (0.061)",
+      "Estimator ladder (all-ns at n=360)"
+    ]
+  },
+  "part2_rf500_overfitting": {
+    "learning_curve": {
+      "n_estimators": [
+        10,
+        25,
+        50,
+        100,
+        200,
+        300,
+        500
+      ],
+      "train_r2_add": [
+        0.7781996909709982,
+        0.7925668605685896,
+        0.7976566148910615,
+        0.7989634011533879,
+        0.8003398199492867,
+        0.8015229480379849,
+        0.8019720844979487
+      ],
+      "train_r2_full": [
+        0.7974551271604204,
+        0.8111021589567937,
+        0.8187042765682309,
+        0.8215937273550731,
+        0.822860142647709,
+        0.8236357739963378,
+        0.8240620262760334
+      ],
+      "test_r2_add": [
+        0.2892308030411632,
+        0.322259734393461,
+        0.31702075590164613,
+        0.31467104252051603,
+        0.316474493439742,
+        0.3187858294857161,
+        0.3225940322372939
+      ],
+      "test_r2_full": [
+        0.3150271718377696,
+        0.3523958411284186,
+        0.3489259223848631,
+        0.3474569207321183,
+        0.3616414956671036,
+        0.364160987158895,
+        0.36639248536066393
+      ],
+      "interaction": [
+        0.025796368796606406,
+        0.03013610673495759,
+        0.03190516648321695,
+        0.03278587821160228,
+        0.045167002227361586,
+        0.0453751576731789,
+        0.04379845312337005
+      ]
+    },
+    "cv": {
+      "interactions": [
+        0.011258603506063558,
+        0.01139354534865944,
+        -0.002496110197202639,
+        0.009956809847330939,
+        0.007411192959941415
+      ],
+      "r2_add": [
+        0.504140478842533,
+        0.49537807113104526,
+        0.5476154176332818,
+        0.5125474006741261,
+        0.4809481102597025
+      ],
+      "r2_full": [
+        0.5153990823485965,
+        0.5067716164797047,
+        0.5451193074360792,
+        0.522504210521457,
+        0.48835930321964394
+      ],
+      "mean": 0.007504808292958543,
+      "std": 0.0052010133722262195,
+      "se": 0.0023259638904366484
+    },
+    "full_evaluation": {
+      "r2_add": 0.3225940322372939,
+      "r2_full": 0.3663924853606638,
+      "interaction": 0.04379845312336994,
+      "ci_low": 0.013690235112777668,
+      "ci_high": 0.07392738249152363,
+      "significant": true
+    },
+    "rf100_comparison": {
+      "interaction": 0.032785878211602504,
+      "ci_low": -0.00023745200998148694,
+      "ci_high": 0.0646148842150902,
+      "significant": false
+    },
+    "train_test_gap": 0.4576695409153695,
+    "overfitting_detected": true,
+    "cv_positive": true,
+    "cv_stable": true
+  },
+  "part3_why_stronger": {
+    "r2_add_holdout": 0.4590296559417413,
+    "r2_add_real_test": 0.3225940322372939,
+    "r2_add_gap": 0.1364356237044474,
+    "label_std_holdout_test": 1.9786023398186412,
+    "label_std_real_test": 1.6842878286670357,
+    "cross_resid_var_holdout": 1315.7525050254117,
+    "cross_resid_var_real": 996.6592285450039,
+    "sequence_identity_effect": "Real test uses 30% seq-id split -> novel proteins -> self-contacts less predictive -> R^2_add lower -> more room for cross-contact contribution. Holdout uses random split -> similar proteins in train/test -> R^2_add inflated -> Interaction suppressed.",
+    "oracle_contradiction": "Oracle direction is linear approximation of RF prediction delta. RF cannot re-learn this direction from features when injected synthetically (recovery << 1). Real interaction may involve nonlinear patterns RF exploits naturally, OR the +0.044 may be a false positive. Overfitting diagnosis (Part 2) adjudicates."
+  },
+  "final_verdict": "WEAKLY_DETECTABLE_WITH_CAVEATS"
+}

@@ -1,0 +1,80 @@
+{
+  "config": {
+    "n_train": 2500,
+    "n_test": 490,
+    "train_source": "LBA train, subsample seed=123",
+    "test_source": "LBA test via load_atom3d_split(lba_dir, 'test')",
+    "rf_trees": 500,
+    "rf_min_samples_leaf": 5,
+    "n_bootstrap": 2000,
+    "bootstrap_seed": 42,
+    "residualization": {
+      "fit_on": "TRAIN ONLY",
+      "applied_to": "TRAIN and TEST (same coefficients)",
+      "method": "OLS: X_cross[:,j] ~ X_self for j=1..81",
+      "leakage_check": "test never seen during coefficient fitting"
+    }
+  },
+  "real_lba": {
+    "original": {
+      "obs": 0.04379845312336983,
+      "ci_low": 0.013690235112777564,
+      "ci_high": 0.07392738249152363,
+      "se": 0.015266787225580817,
+      "r2_full": 0.3663924853606638,
+      "r2_additive": 0.322594032237294
+    },
+    "original_rf100": {
+      "obs": 0.032785878211602504,
+      "ci_low": -0.0002374520099812649,
+      "ci_high": 0.0646148842150902,
+      "se": 0.01659017860691928,
+      "r2_full": 0.3474569207321184,
+      "r2_additive": 0.3146710425205159
+    },
+    "residualized": {
+      "obs": 0.003515998974756851,
+      "ci_low": -0.023932874856902618,
+      "ci_high": 0.03154756805096339,
+      "se": 0.014024705264502878,
+      "r2_full": 0.32611003121205073,
+      "r2_additive": 0.3225940322372939
+    },
+    "residualized_rf100": {
+      "obs": 0.009705577046445701,
+      "ci_low": -0.01926026369638506,
+      "ci_high": 0.03968499146427057,
+      "se": 0.01514646803374535,
+      "r2_full": 0.32437661956696184,
+      "r2_additive": 0.31467104252051614
+    },
+    "drop": 0.04028245414861298,
+    "drop_pct": 91.97232156840536
+  },
+  "negative_control": {
+    "original": {
+      "obs": 0.012501326758402542,
+      "ci_low": 0.002990535673025263,
+      "ci_high": 0.023853021625310365,
+      "se": 0.005448454092081171,
+      "r2_full": 0.8033547800820394,
+      "r2_additive": 0.7908534533236369
+    },
+    "residualized": {
+      "obs": -0.02325214870156256,
+      "ci_low": -0.0374116368026767,
+      "ci_high": -0.012524625168954246,
+      "se": 0.006351800755138512,
+      "r2_full": 0.7676013046220742,
+      "r2_additive": 0.7908534533236368
+    },
+    "drop": 0.0357534754599651
+  },
+  "residualization_r2": {
+    "mean": 0.37102447996119536,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.9721203898083827
+  },
+  "verdict": "CONSISTENT_WITH_LINEAR_SHADOW"
+}
